@@ -1,15 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Sun, Moon, Menu, X, ArrowRight, LayoutDashboard } from 'lucide-react';
+import { Sun, Moon, Menu, X, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
-import { useAuth } from '../../context/AuthContext';
 
 export const HeaderNavbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { isDark, toggleTheme } = useTheme();
-  const { user } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,8 +25,6 @@ export const HeaderNavbar = () => {
     { label: 'Discuss', href: '#discuss' },
     { label: 'Learn', href: '#learn' },
   ];
-
-  const rolePath = user?.role ? `/${user.role}` : '/student';
 
   return (
     <header
@@ -65,7 +61,7 @@ export const HeaderNavbar = () => {
           ))}
         </nav>
 
-        {/* Right CTA / Dashboard */}
+        {/* Theme and Authentication */}
         <div className="hidden md:flex items-center gap-3">
           <motion.button
             whileHover={{ scale: 1.08 }}
@@ -82,33 +78,21 @@ export const HeaderNavbar = () => {
             )}
           </motion.button>
 
-          <Link
-            to={rolePath}
-            className="flex items-center gap-2 px-5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-950 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 shadow-xs transition-all cursor-pointer group"
-          >
-            <LayoutDashboard className="w-4 h-4" />
-            <span className="capitalize">{user?.role ? `${user.role} Dashboard` : 'Dashboard'}</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              to="/login"
+              className="px-4 py-2 text-sm font-semibold text-slate-700 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+            >
+              Login
+            </Link>
 
-        {/* Authentication Buttons */}
-        <div className="flex items-center gap-3">
-          <Link
-            to="/login"
-            className=" px-4 py-2 text-sm font-semibold text-slate-700 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
-          >
-          Login
-          
-         </Link>
-
-          <Link
-            to="/signup"
-             className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
-          >
-         Get Started
-         </Link>
-         </div>
-
+            <Link
+              to="/signup"
+              className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
+            >
+              Get Started
+            </Link>
+          </div>
         </div>
 
         {/* Mobile menu button */}
@@ -120,13 +104,6 @@ export const HeaderNavbar = () => {
           >
             {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
           </button>
-
-          <Link
-            to={rolePath}
-            className="px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-900 capitalize"
-          >
-            Dashboard
-          </Link>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -160,34 +137,22 @@ export const HeaderNavbar = () => {
               ))}
             </div>
 
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex flex-col gap-3 border-t border-slate-200 pt-4 dark:border-slate-700">
               <Link
-                to={rolePath}
+                to="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block w-full text-center py-2 text-xs font-semibold rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-900 capitalize"
+                className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-center text-sm font-semibold text-slate-700 transition hover:border-indigo-500 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-400"
               >
-                Go to {user?.role || 'User'} Dashboard
+                Login
               </Link>
-              
-         {/* Mobile Authentication Buttons */}
-          <div className="flex flex-col gap-3 border-t border-slate-200 pt-4 dark:border-slate-700 md:hidden">
-           <Link
-           to="/login"
-           onClick={() => setMobileMenuOpen(false)}
-           className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-center text-sm font-semibold text-slate-700 transition hover:border-indigo-500 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-400"
-           >
-           Login
-          </Link>
 
-          <Link
-         to="/signup"
-         onClick={() => setMobileMenuOpen(false)}
-         className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-indigo-500"
-         >
-         Sign Up
-       </Link>
-      </div>
-
+              <Link
+                to="/signup"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-indigo-500"
+              >
+                Sign Up
+              </Link>
             </div>
           </motion.div>
         )}

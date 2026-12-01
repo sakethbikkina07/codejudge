@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Users,
@@ -14,17 +14,29 @@ import {
   ChevronRight,
   Menu,
   LaptopMinimalCheck,
-  X
+  X,
+  LogOut,
+  Moon,
+  Sun,
 } from 'lucide-react';
 
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 
 export const RoleSidebar = () => {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
+  const navigate = useNavigate();
   const role = user?.role || 'student';
 
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleLogout = () => {
+    logout();
+    setMobileOpen(false);
+    navigate('/', { replace: true });
+  };
 
   const configs = {
     admin: {
@@ -210,6 +222,62 @@ export const RoleSidebar = () => {
           })}
 
         </nav>
+
+        {/* Theme and Logout */}
+        <div className="space-y-3 px-3 pb-4">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isDark}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            onClick={toggleTheme}
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            {isDark ? (
+              <Moon className="h-5 w-5 shrink-0 text-indigo-500 dark:text-indigo-300" />
+            ) : (
+              <Sun className="h-5 w-5 shrink-0 text-amber-500" />
+            )}
+            <span
+              className={`min-w-0 flex-1 whitespace-nowrap ${
+                collapsed ? 'md:hidden' : ''
+              }`}
+            >
+              {isDark ? 'Dark Mode' : 'Light Mode'}
+            </span>
+            <span
+              aria-hidden="true"
+              className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
+                isDark ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-600'
+              } ${collapsed ? 'md:hidden' : ''}`}
+            >
+              <span
+                className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${
+                  isDark ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </span>
+          </button>
+
+          <div className="border-t border-slate-200 pt-3 dark:border-slate-800">
+            <button
+              type="button"
+              onClick={handleLogout}
+              title={collapsed ? 'Logout' : undefined}
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-red-600 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30"
+            >
+              <LogOut className="h-5 w-5 shrink-0" />
+              <span
+                className={`whitespace-nowrap ${
+                  collapsed ? 'md:hidden' : ''
+                }`}
+              >
+                Logout
+              </span>
+            </button>
+          </div>
+        </div>
 
         {/* Desktop Collapse Arrow */}
         <button
