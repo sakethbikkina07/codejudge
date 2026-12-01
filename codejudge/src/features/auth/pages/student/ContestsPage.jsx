@@ -183,7 +183,7 @@ export const ContestsPage = () => {
               onClick={() => setFilter(item)}
               className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-all duration-200 ${
                 filter === item
-                  ? 'bg-indigo-500 text-white shadow-sm'
+                  ? 'bg-indigo-600 text-white shadow-sm'
                   : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 hover:text-indigo-600 dark:hover:text-indigo-400'
               }`}
             >
@@ -255,14 +255,14 @@ export const ContestsPage = () => {
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition-all duration-200 ${
                   contest.status === 'Completed'
                     ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                    : 'bg-indigo-500 text-white hover:bg-indigo-600 hover:shadow-sm'
+                    : 'bg-indigo-600 text-white hover: hover:shadow-sm'
                 }`}
               >
                 {contest.status === 'Completed'
                   ? 'View Results'
                   : 'Join Contest'}
 
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5"/>
               </button>
 
             </div>

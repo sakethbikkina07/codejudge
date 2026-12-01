@@ -167,7 +167,7 @@ export const ProblemsPage = () => {
               onClick={() => setDifficulty(level)}
               className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-all duration-200 ${
                 difficulty === level
-                  ? 'bg-indigo-500 text-white shadow-sm'
+                  ? 'bg-indigo-600 text-white shadow-sm'
                   : 'bg-slate-50 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-indigo-900/30 dark:hover:text-indigo-400'
               }`}
             >

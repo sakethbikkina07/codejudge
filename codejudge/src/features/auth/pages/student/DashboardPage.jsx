@@ -91,7 +91,7 @@ export const DashboardPage = () => {
 
         <button
           onClick={() => navigate('/student/problems')}
-          className="group inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-5 py-2.5 text-sm font-medium tracking-wide text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-indigo-600 hover:shadow-md active:translate-y-0"
+          className="group inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium tracking-wide text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-indigo-600 hover:shadow-md active:translate-y-0"
         >
           Explore Problems
           <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -174,7 +174,7 @@ export const DashboardPage = () => {
               </div>
 
               <div className="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                <div className="h-full w-[65%] rounded-full bg-emerald-500" />
+                <div className="h-full w-[65%] rounded-full bg-emerald-400" />
               </div>
             </div>
 
@@ -191,7 +191,7 @@ export const DashboardPage = () => {
               </div>
 
               <div className="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                <div className="h-full w-[32%] rounded-full bg-amber-500" />
+                <div className="h-full w-[32%] rounded-full bg-amber-400" />
               </div>
             </div>
 
@@ -208,7 +208,7 @@ export const DashboardPage = () => {
               </div>
 
               <div className="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                <div className="h-full w-[15%] rounded-full bg-rose-500" />
+                <div className="h-full w-[15%] rounded-full bg-rose-400" />
               </div>
             </div>
 
