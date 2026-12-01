@@ -21,6 +21,7 @@ import { Dashboard } from '../pages/Dashboard';
 import { DashboardLayout } from '../layouts/DashboardLayout';
 import { PublicLayout } from '../layouts/PublicLayout';
 import { useAuth } from '../context/AuthContext';
+import {Courses} from '../features/auth/pages/student/Courses';
 
 const ProtectedRoute = ({ allowedRoles = [] }) => {
   const { user, isAuthenticated } = useAuth();
@@ -67,6 +68,7 @@ const AppRoutes = () => (
         <Route path="/student/contests" element={<ContestsPage />} />
         <Route path="/student/submissions" element={<SubmissionsPage />} />
         <Route path="/student/profile" element={<ProfilePage />} />
+        <Route path="/student/courses" element={<Courses />} />
       </Route>
     </Route>
 
