@@ -13,6 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Menu,
+  LaptopMinimalCheck,
   X
 } from 'lucide-react';
 
@@ -45,6 +46,7 @@ export const RoleSidebar = () => {
       links: [
         { label: 'Dashboard', href: '/student', icon: LayoutDashboard },
         { label: 'Problems', href: '/student/problems', icon: BookOpen },
+        { label: 'Courses', href: '/student/courses', icon:  LaptopMinimalCheck  },
         { label: 'Contests', href: '/student/contests', icon: Users },
         { label: 'Submissions', href: '/student/submissions', icon: BookOpen },
         { label: 'Profile', href: '/student/profile', icon: GraduationCap },
