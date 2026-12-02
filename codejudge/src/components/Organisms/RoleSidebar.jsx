@@ -18,6 +18,7 @@ import {
   LogOut,
   Moon,
   Sun,
+  ClipboardCheck,
 } from 'lucide-react';
 
 import { useAuth } from '../../context/AuthContext';
@@ -59,9 +60,11 @@ export const RoleSidebar = () => {
         { label: 'Dashboard', href: '/student', icon: LayoutDashboard },
         { label: 'Problems', href: '/student/problems', icon: BookOpen },
         { label: 'Courses', href: '/student/courses', icon:  LaptopMinimalCheck  },
+        { label: 'Assessment', href: '/student/Assessment', icon: ClipboardCheck  },
         { label: 'Contests', href: '/student/contests', icon: Users },
         { label: 'Submissions', href: '/student/submissions', icon: BookOpen },
         { label: 'Profile', href: '/student/profile', icon: GraduationCap },
+        
       ],
     },
 

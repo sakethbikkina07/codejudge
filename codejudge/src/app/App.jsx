@@ -69,7 +69,7 @@ const AppRoutes = () => (
         <Route path="/student/submissions" element={<SubmissionsPage />} />
         <Route path="/student/profile" element={<ProfilePage />} />
         <Route path="/student/courses" element={<Courses />} />
-      </Route>
+       </Route>
     </Route>
 
     <Route element={<ProtectedRoute allowedRoles={['mentor']} />}>
