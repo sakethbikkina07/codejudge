@@ -126,7 +126,7 @@ export function Assessment() {
       )
     : [];
 
-  // Reusable Grid/List buttons
+  // Grid and List toggle
   const ViewToggle = () => (
     <div className="flex shrink-0 rounded-xl border border-[#e1e8f8] bg-white p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900">
       <button
@@ -228,7 +228,7 @@ export function Assessment() {
           <div
             className={
               view === "grid"
-                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5"
+                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
                 : "flex flex-col gap-3 sm:gap-4"
             }
           >
@@ -281,7 +281,7 @@ export function Assessment() {
             <div className="py-12 text-center sm:py-16">
               <ClipboardCheck
                 size={42}
-                className="mx-auto mb-3 text-indigo-300 sm:size-12"
+                className="mx-auto mb-3 text-indigo-300"
               />
 
               <h2 className="text-base font-semibold text-[#111d49] sm:text-lg dark:text-white">
@@ -354,7 +354,7 @@ export function Assessment() {
           <div
             className={
               view === "grid"
-                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5"
+                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
                 : "flex flex-col gap-3 sm:gap-4"
             }
           >
