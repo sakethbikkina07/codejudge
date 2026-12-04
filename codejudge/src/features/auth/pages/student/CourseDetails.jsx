@@ -112,7 +112,7 @@ const CourseDetails = () => {
             </div>
 
             {/* Start Course Button */}
-            <button className="flex items-center gap-2 rounded-full bg-indigo-700 px-5 py-3 text-sm font-semibold text-white hover:bg-cyan-800 transition">
+            <button className="flex items-center gap-2 rounded-full bg-indigo-700 px-5 py-3 text-sm font-semibold text-white   transition">
 
               <Play size={16} />
               Start Course
