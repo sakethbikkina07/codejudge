@@ -24,6 +24,9 @@ import { useAuth } from '../context/AuthContext';
 import {Courses} from '../features/auth/pages/student/Courses';
 import {Assessment}from'../features/auth/pages/student/Assessment';
 import CourseDetails from '../features/auth/pages/student/CourseDetails';
+import { LeaderboardPage } from '../features/auth/pages/student/LeaderboardPage';
+import AdminDashboard from '../features/auth/pages/admin/AdminDashboard';
+import ManageUsers  from '../features/auth/pages/admin/ManageUsers';
 
 const ProtectedRoute = ({ allowedRoles = [] }) => {
   const { user, isAuthenticated } = useAuth();
@@ -57,10 +60,14 @@ const AppRoutes = () => (
       <Route path="/" element={<LandingHeroTemplate />} />
     </Route>
 
-    <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+    {/* <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
       <Route element={<DashboardLayout />}>
-        <Route path="/admin/*" element={<Dashboard />} />
+        <Route path="/admin" element={<AdminDashboard />} />
       </Route>
+    </Route> */}
+    <Route element={<DashboardLayout />}>
+      <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/admin/users" element={<ManageUsers />} />
     </Route>
 
     <Route element={<ProtectedRoute allowedRoles={['student']} />}>
@@ -73,6 +80,7 @@ const AppRoutes = () => (
         <Route path="/student/courses" element={<Courses />} />
         <Route path="/student/Assessment" element={<Assessment/>}/>
         <Route path="/student/courses/:id" element={<CourseDetails />} />
+        <Route path="/student/Leaderboard" element={<LeaderboardPage/>} />
       </Route>
     </Route>
 

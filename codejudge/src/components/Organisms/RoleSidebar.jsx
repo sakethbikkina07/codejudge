@@ -1,13 +1,12 @@
 
 import React, { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Users,
   BookOpen,
   GraduationCap,
   Shield,
-  Code2,
   ArrowRight,
   Sparkles,
   ChevronLeft,
@@ -28,8 +27,12 @@ import { useTheme } from '../../context/ThemeContext';
 export const RoleSidebar = () => {
   const { user, logout } = useAuth();
   const { isDark, toggleTheme } = useTheme();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
-  const role = user?.role || 'student';
+  const role =
+    user?.role === 'admin' || pathname.startsWith('/admin')
+      ? 'admin'
+      : user?.role || 'student';
 
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -43,9 +46,14 @@ export const RoleSidebar = () => {
   const configs = {
     admin: {
       title: 'Admin Panel',
-      color: 'text-purple-600',
-      badge: 'bg-purple-100 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300',
+      color: 'text-indigo-600',
+      badge: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300',
       icon: Shield,
+      brandColor: 'bg-indigo-600',
+      activeColor: 'bg-indigo-600',
+      hoverColor: 'hover:text-indigo-600',
+      workspaceColor: 'text-indigo-300',
+      workspace: 'Administration',
       links: [
         { label: 'Admin Dashboard', href: '/admin', icon: LayoutDashboard },
         { label: 'Manage Users', href: '/admin/users', icon: Users },
@@ -57,6 +65,11 @@ export const RoleSidebar = () => {
       color: 'text-indigo-600',
       badge: 'bg-indigo-100 text-indigo-700',
       icon: GraduationCap,
+      brandColor: 'bg-indigo-600',
+      activeColor: 'bg-indigo-600',
+      hoverColor: 'hover:text-indigo-600',
+      workspaceColor: 'text-indigo-300',
+      workspace: 'Workspace',
       links: [
         { label: 'Dashboard', href: '/student', icon: LayoutDashboard },
         { label: 'Problems', href: '/student/problems', icon: BookOpen },
@@ -75,6 +88,11 @@ export const RoleSidebar = () => {
       color: 'text-amber-600',
       badge: 'bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300',
       icon: Sparkles,
+      brandColor: 'bg-amber-600',
+      activeColor: 'bg-amber-600',
+      hoverColor: 'hover:text-amber-600',
+      workspaceColor: 'text-amber-300',
+      workspace: 'Workspace',
       links: [
         { label: 'Mentor Dashboard', href: '/mentor', icon: LayoutDashboard },
         { label: 'My Students', href: '/mentor/students', icon: Users },
@@ -83,6 +101,7 @@ export const RoleSidebar = () => {
   };
 
   const current = configs[role] || configs.student;
+  const BrandIcon = current.icon;
 
   return (
     <>
@@ -90,7 +109,7 @@ export const RoleSidebar = () => {
       {!mobileOpen && (
         <button
           onClick={() => setMobileOpen(true)}
-          className="fixed top-2 left-2 z-[60] flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-lg md:hidden"
+          className={`fixed top-2 left-2 z-[60] flex h-10 w-10 items-center justify-center rounded-lg ${current.brandColor} text-white shadow-lg md:hidden`}
         >
           <Menu size={22} />
         </button>
@@ -124,8 +143,8 @@ export const RoleSidebar = () => {
         <div className="flex items-center gap-3 px-4 py-5 min-h-[85px]">
 
           {/* Logo Icon */}
-          <div className="shrink-0 rounded-xl bg-indigo-600 p-2.5 text-white shadow-lg">
-            <Code2 size={23} />
+          <div className={`shrink-0 rounded-xl ${current.brandColor} p-2.5 text-white shadow-lg`}>
+            <BrandIcon size={23} />
           </div>
 
           {/* Logo Text */}
@@ -140,11 +159,11 @@ export const RoleSidebar = () => {
             `}
           >
             <h1 className="text-lg md:text-xl font-extrabold tracking-tight">
-              Code Judge
+              {current.title}
             </h1>
 
-            <p className="text-xs text-indigo-400 whitespace-nowrap">
-              Practice. Improve. Achieve.
+            <p className={`text-xs ${role === 'admin' ? 'text-indigo-400' : 'text-indigo-400'} whitespace-nowrap`}>
+              {role === 'admin' ? 'Manage your platform' : 'Practice. Improve. Achieve.'}
             </p>
           </div>
 
@@ -162,7 +181,7 @@ export const RoleSidebar = () => {
         <p
           className={`
             mb-3 px-5 text-[10px] font-bold uppercase
-            tracking-[2px] text-indigo-300
+            tracking-[2px] ${current.workspaceColor}
             whitespace-nowrap overflow-hidden
             transition-all duration-300
             ${collapsed
@@ -171,7 +190,7 @@ export const RoleSidebar = () => {
             }
           `}
         >
-          Workspace
+          {current.workspace}
         </p>
 
         {/* Navigation */}
@@ -194,8 +213,8 @@ export const RoleSidebar = () => {
                 className={({ isActive }) =>
                   `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm md:text-[13px] font-semibold transition-all duration-300 ease-in-out ${
                     isActive
-                      ? 'translate-x-0.5 bg-indigo-600 text-white shadow-md'
-                      : 'text-slate-500 hover:translate-x-0.5 hover:text-indigo-600'
+                      ? `translate-x-0.5 ${current.activeColor} text-white shadow-md`
+                      : `text-slate-500 hover:translate-x-0.5 ${current.hoverColor}`
                   }`
                 }
               >
@@ -287,20 +306,20 @@ export const RoleSidebar = () => {
         {/* Desktop Collapse Arrow */}
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="
+          className={`
             hidden md:flex
             absolute top-2 -right-3
             z-[60]
             h-7 w-7
             items-center justify-center
             rounded-full
-            bg-indigo-600 text-white
+            ${current.brandColor} text-white
             shadow-lg
             border-2 border-white
             dark:border-[#0b0e14]
-            hover:bg-indigo-700
+            hover:brightness-110
             transition-all duration-300
-          "
+          `}
         >
           {collapsed
             ? <ChevronRight size={17} />
