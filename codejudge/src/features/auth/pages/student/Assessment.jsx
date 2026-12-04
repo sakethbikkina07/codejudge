@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   ChevronRight,
   ArrowLeft,
+  BookOpen,
 } from "lucide-react";
 
 const categories = [
@@ -21,75 +22,127 @@ const categories = [
 ];
 
 const assessments = [
-  { title: "Quant Topicwise", category: "Aptitude", count: 38 },
-  { title: "CRT_Quant_TopicWise", category: "CRT Topic wise", count: 38 },
-  { title: "CRT_Reasoning_TopicWise", category: "CRT Topic wise", count: 38 },
-  { title: "CRT_Verbal_TopicWise", category: "CRT Topic wise", count: 28 },
-  { title: "CRT_Verbal_MockTests", category: "CRT Topic wise", count: 20 },
-  { title: "Lab Practice", category: "Coding", count: 15 },
-  { title: "TPC Verbal Ability", category: "Vocabulary", count: 25 },
-  { title: "TPC Arithmetic & Reasoning", category: "Aptitude", count: 30 },
-  { title: "Competitive Programming", category: "Competitive Coding", count: 20 },
-  { title: "Company Mock Test", category: "Company Specific", count: 15 },
-  { title: "Placement Screening", category: "Screening Test", count: 25 },
+  { title: "Quant Topicwise", category: "Aptitude", count: 8 },
+  { title: "CRT_Quant_TopicWise", category: "CRT Topic wise", count: 8 },
+  { title: "CRT_Reasoning_TopicWise", category: "CRT Topic wise", count: 7 },
+  { title: "CRT_Verbal_TopicWise", category: "CRT Topic wise", count: 8 },
+  { title: "CRT_Verbal_MockTests", category: "CRT Topic wise", count: 6 },
+  { title: "Lab Practice", category: "Coding", count: 8 },
+  { title: "TPC Verbal Ability", category: "Vocabulary", count: 7 },
+  { title: "TPC Arithmetic & Reasoning", category: "Aptitude", count: 8 },
+  { title: "Competitive Programming", category: "Competitive Coding", count: 8 },
+  { title: "Company Mock Test", category: "Company Specific", count: 6 },
+  { title: "Placement Screening", category: "Screening Test", count: 7 },
 ];
 
-const quantNames = [
-  "D24-07 (Numbers)",
-  "Chain Rule",
-  "Boats and Streams",
-  "Problem on Train",
-  "Height and Distance",
-  "Simple Interest",
-  "Profit and Loss",
-  "Time and Work",
-  "Averages",
-  "Percentages",
-  "Ratio and Proportion",
-  "Partnership",
-  "Compound Interest",
-  "Problems on Ages",
-  "Time and Distance",
-  "Pipes and Cisterns",
-  "Mixtures and Allegations",
-  "HCF and LCM",
-  "Simplification",
-  "Number Series",
-  "Data Interpretation",
-  "Probability",
-  "Permutations and Combinations",
-  "Mensuration",
-  "Algebra",
-  "Geometry",
-  "Surds and Indices",
-  "Decimal Fractions",
-  "Square Roots",
-  "Problems on Numbers",
-  "Races and Games",
-  "Clocks",
-  "Calendars",
-  "Logarithms",
-  "Work and Wages",
-  "Problems on Trains",
-  "Partnership - Advanced",
-  "Boats and Streams - Advanced",
-];
+const topicNames = {
+  "Quant Topicwise": [
+    "D24-07 (Numbers)",
+    "Chain Rule",
+    "Boats and Streams",
+    "Problem on Train",
+    "Height and Distance",
+    "Simple Interest",
+    "Profit and Loss",
+    "Time and Work",
+  ],
+  CRT_Quant_TopicWise: [
+    "Number System",
+    "Percentages",
+    "Profit and Loss",
+    "Simple Interest",
+    "Time and Work",
+    "Averages",
+    "Ratio and Proportion",
+    "Problems on Ages",
+  ],
+  CRT_Reasoning_TopicWise: [
+    "Number Series",
+    "Coding and Decoding",
+    "Blood Relations",
+    "Direction Sense",
+    "Seating Arrangement",
+    "Logical Reasoning",
+    "Analogy",
+  ],
+  CRT_Verbal_TopicWise: [
+    "Synonyms and Antonyms",
+    "Sentence Correction",
+    "Reading Comprehension",
+    "Fill in the Blanks",
+    "Active and Passive Voice",
+    "Direct and Indirect Speech",
+    "Para Jumbles",
+    "Error Detection",
+  ],
+  CRT_Verbal_MockTests: [
+    "Verbal Mock Test 1",
+    "Verbal Mock Test 2",
+    "Verbal Mock Test 3",
+    "Verbal Mock Test 4",
+    "Verbal Mock Test 5",
+    "Verbal Mock Test 6",
+  ],
+  "Lab Practice": [
+    "C Programming",
+    "Java Programming",
+    "Python Programming",
+    "Arrays",
+    "Strings",
+    "Functions",
+    "Basic Data Structures",
+    "Object Oriented Programming",
+  ],
+  "TPC Verbal Ability": [
+    "Vocabulary",
+    "Grammar",
+    "Sentence Formation",
+    "Reading Skills",
+    "Comprehension",
+    "Error Detection",
+    "Para Completion",
+  ],
+  "TPC Arithmetic & Reasoning": [
+    "Arithmetic",
+    "Number System",
+    "Time and Work",
+    "Percentages",
+    "Logical Reasoning",
+    "Averages",
+    "Data Interpretation",
+    "Ratio and Proportion",
+  ],
+  "Competitive Programming": [
+    "Basic Algorithms",
+    "Arrays and Strings",
+    "Sorting",
+    "Searching",
+    "Recursion",
+    "Dynamic Programming",
+    "Problem Solving",
+    "Greedy Algorithms",
+  ],
+  "Company Mock Test": [
+    "TCS Mock Test",
+    "Infosys Mock Test",
+    "Wipro Mock Test",
+    "Accenture Mock Test",
+    "Capgemini Mock Test",
+    "Cognizant Mock Test",
+  ],
+  "Placement Screening": [
+    "Quantitative Aptitude",
+    "Logical Reasoning",
+    "Verbal Ability",
+    "Basic Coding",
+    "Technical MCQs",
+    "Communication Skills",
+    "Problem Solving",
+  ],
+};
 
-function getIndividualAssessments(item) {
-  if (item.title === "Quant Topicwise") {
-    return quantNames.map((name, index) => ({
-      title: name,
-      marks: index === 4 ? 17 : 20,
-      duration: 40,
-    }));
-  }
-
-  return Array.from({ length: item.count }, (_, index) => ({
-    title: `${item.title} - Topic ${index + 1}`,
-    marks: 20,
-    duration: 40,
-  }));
-}
+const cardStyle =
+  "group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white shadow-[0_3px_12px_rgba(17,29,73,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-[0_12px_28px_rgba(79,70,229,0.10)] dark:border-[#293b86] dark:bg-[#1b2a61] dark:hover:border-indigo-400";
 
 export function Assessment() {
   const [search, setSearch] = useState("");
@@ -98,351 +151,363 @@ export function Assessment() {
   const [selectedAssessment, setSelectedAssessment] = useState(null);
   const [detailSearch, setDetailSearch] = useState("");
 
-  // Filter assessment categories
   const filtered = assessments.filter((item) => {
+    const matchesCategory =
+      active === "All" || item.category === active;
+
     const matchesSearch = item.title
       .toLowerCase()
       .includes(search.toLowerCase());
 
-    const matchesCategory =
-      active === "All" || item.category === active;
-
-    return matchesSearch && matchesCategory;
+    return matchesCategory && matchesSearch;
   });
 
-  // Category counts
   const counts = categories.map((category) => ({
     name: category,
     count:
       category === "All"
         ? assessments.length
-        : assessments.filter((a) => a.category === category).length,
+        : assessments.filter((item) => item.category === category).length,
   }));
 
-  // Filter individual topics
   const individualAssessments = selectedAssessment
-    ? getIndividualAssessments(selectedAssessment).filter((item) =>
-        item.title.toLowerCase().includes(detailSearch.toLowerCase())
-      )
+    ? (topicNames[selectedAssessment.title] || []).map((name, index) => ({
+        title: name,
+        marks: index === 4 ? 17 : 20,
+        duration: 40,
+      }))
     : [];
 
-  // Grid and List toggle
+  const filteredTopics = individualAssessments.filter((item) =>
+    item.title.toLowerCase().includes(detailSearch.toLowerCase())
+  );
+
   const ViewToggle = () => (
-    <div className="flex shrink-0 rounded-xl border border-[#e1e8f8] bg-white p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <div className="flex items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 p-1 dark:border-[#354b9b] dark:bg-[#111d49]">
       <button
         type="button"
         onClick={() => setView("grid")}
         aria-label="Grid view"
-        className={`rounded-lg p-2 transition ${
+        className={`rounded-md p-2 transition ${
           view === "grid"
-            ? "bg-indigo-600 text-white"
-            : "text-[#7085ac] hover:bg-indigo-50 dark:text-slate-400 dark:hover:bg-slate-800"
+            ? "bg-[#6257F5] text-white shadow-sm"
+            : "text-gray-500 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-[#293b86]"
         }`}
       >
-        <Grid2X2 size={19} />
+        <Grid2X2 size={17} />
       </button>
 
       <button
         type="button"
         onClick={() => setView("list")}
         aria-label="List view"
-        className={`rounded-lg p-2 transition ${
+        className={`rounded-md p-2 transition ${
           view === "list"
-            ? "bg-indigo-600 text-white"
-            : "text-[#7085ac] hover:bg-indigo-50 dark:text-slate-400 dark:hover:bg-slate-800"
+            ? "bg-[#6257F5] text-white shadow-sm"
+            : "text-gray-500 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-[#293b86]"
         }`}
       >
-        <List size={19} />
+        <List size={18} />
       </button>
     </div>
   );
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#f7f9ff] p-3 sm:p-4 md:p-6 lg:p-8 dark:bg-slate-950">
-
-      {!selectedAssessment ? (
-        <>
-          {/* Main Heading */}
-          <div className="mb-6 text-center sm:mb-8">
-            <h1 className="text-2xl font-bold text-[#111d49] sm:text-3xl lg:text-4xl dark:text-white">
-              Assessments
-            </h1>
-
-            <p className="mt-2 text-xs text-[#7085ac] sm:text-sm dark:text-slate-400">
-              Test your knowledge and improve your skills.
-            </p>
-          </div>
-
-          {/* Search */}
-          <div className="mx-auto mb-5 w-full max-w-3xl sm:mb-6">
-            <div className="flex items-center gap-2 rounded-xl border border-[#e1e8f8] bg-white px-3 py-3 shadow-sm sm:gap-3 sm:rounded-2xl sm:px-4 dark:border-slate-700 dark:bg-slate-900">
-              <Search
-                className="shrink-0 text-[#7085ac] dark:text-slate-400"
-                size={20}
-              />
-
-              <input
-                type="text"
-                placeholder="Search assessments..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full min-w-0 bg-transparent text-sm text-[#111d49] outline-none placeholder:text-[#9aabc7] dark:text-white dark:placeholder:text-slate-500"
-              />
-            </div>
-          </div>
-
-          {/* Categories */}
-          <div className="mb-5 flex flex-wrap justify-center gap-2 sm:mb-6 sm:gap-3">
-            {counts.map((category) => (
-              <button
-                type="button"
-                key={category.name}
-                onClick={() => setActive(category.name)}
-                className={`rounded-full border px-3 py-2 text-xs font-medium transition sm:px-4 sm:text-sm ${
-                  active === category.name
-                    ? "border-indigo-600 bg-indigo-600 text-white shadow-md"
-                    : "border-[#e1e8f8] bg-white text-[#526b96] hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-500 dark:hover:text-indigo-400"
-                }`}
-              >
-                {category.name}
-
-                <span
-                  className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] sm:ml-2 sm:px-2 sm:text-xs ${
-                    active === category.name
-                      ? "bg-white/20"
-                      : "bg-[#eef2ff] dark:bg-slate-800"
-                  }`}
-                >
-                  {category.count}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          {/* View Toggle */}
-          <div className="mb-5 flex justify-end sm:mb-6">
-            <ViewToggle />
-          </div>
-
-          {/* Assessment Cards */}
-          <div
-            className={
-              view === "grid"
-                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
-                : "flex flex-col gap-3 sm:gap-4"
+    <div
+      className="min-h-screen bg-[#fafbfc] px-4 py-6 text-[#253047] sm:px-6 lg:px-8 dark:bg-[#111d49] dark:text-white"
+      style={{ fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif" }}
+    >
+      <style>
+        {`
+          @keyframes cardEnter {
+            from {
+              opacity: 0;
+              transform: translateY(16px);
             }
-          >
-            {filtered.map((item) => (
-              <div
-                key={item.title}
-                className={`min-w-0 rounded-xl border border-[#e1e8f8] bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:rounded-2xl sm:p-5 lg:p-6 dark:border-slate-700 dark:bg-slate-900 ${
-                  view === "list"
-                    ? "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-                    : "flex flex-col justify-between"
-                }`}
-              >
-                <div className="min-w-0">
-                  <span className="inline-block max-w-full break-words rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-600 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-300">
-                    {item.category}
-                  </span>
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
 
-                  <h2 className="mt-3 break-words text-base font-bold text-[#111d49] sm:mt-4 sm:text-lg dark:text-white">
-                    {item.title}
-                  </h2>
-                </div>
+          .card-animation {
+            animation: cardEnter 0.45s ease-out both;
+          }
 
-                <div
-                  className={`mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#edf0f8] pt-4 dark:border-slate-700 ${
-                    view === "list" ? "sm:mt-0 sm:min-w-[230px]" : ""
-                  }`}
-                >
-                  <span className="rounded-full border border-[#e1e8f8] px-3 py-1.5 text-xs text-[#526b96] dark:border-slate-700 dark:text-slate-400">
-                    {item.count} assessments
-                  </span>
+          @media (prefers-reduced-motion: reduce) {
+            .card-animation {
+              animation: none !important;
+            }
+          }
+        `}
+      </style>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedAssessment(item);
-                      setDetailSearch("");
-                    }}
-                    className="flex items-center gap-1 text-sm font-semibold text-indigo-600 transition hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
-                  >
-                    Open
-                    <ChevronRight size={18} />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
+      <div className="mx-auto max-w-[1450px]">
+        {!selectedAssessment ? (
+          <>
+            {/* Page Heading */}
+            <div className="mb-6">
+              <p className="mb-1 text-sm font-medium tracking-wide text-[#718096] dark:text-indigo-200">
+                Improve your skills
+              </p>
 
-          {/* No Results */}
-          {filtered.length === 0 && (
-            <div className="py-12 text-center sm:py-16">
-              <ClipboardCheck
-                size={42}
-                className="mx-auto mb-3 text-indigo-300"
-              />
+              <h1 className="text-2xl font-semibold tracking-tight text-[#202b3d] sm:text-3xl dark:text-white">
+                Assessments
+              </h1>
 
-              <h2 className="text-base font-semibold text-[#111d49] sm:text-lg dark:text-white">
-                No assessments found
-              </h2>
-
-              <p className="mt-2 text-xs text-[#7085ac] sm:text-sm dark:text-slate-400">
-                Try another search or category.
+              <p className="mt-2 text-sm text-[#718096] sm:text-base dark:text-indigo-200">
+                Practice and improve your knowledge.
               </p>
             </div>
-          )}
-        </>
-      ) : (
-        <>
-          {/* Back Button */}
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedAssessment(null);
-              setDetailSearch("");
-            }}
-            className="mb-5 flex items-center gap-2 text-sm font-semibold text-indigo-600 transition hover:text-indigo-800 sm:mb-6 sm:text-base dark:text-indigo-400 dark:hover:text-indigo-300"
-          >
-            <ArrowLeft size={19} />
-            Back to Assessments
-          </button>
 
-          {/* Individual Assessment Heading */}
-          <div className="mb-6 sm:mb-8">
-            <h1 className="break-words text-2xl font-bold text-[#111d49] sm:text-3xl lg:text-4xl dark:text-white">
-              {selectedAssessment.title}
-            </h1>
-
-            <p className="mt-2 max-w-2xl text-xs leading-6 text-[#526b96] sm:text-sm dark:text-slate-400">
-              {selectedAssessment.title === "Quant Topicwise"
-                ? "Quantitative Aptitude Questions and Answers contains concepts and topics such as averages, numbers, compound interests, partnership, problems on ages, etc."
-                : `Explore the available topics in ${selectedAssessment.title}.`}
-            </p>
-          </div>
-
-          {/* Search and View */}
-          <div className="mb-5 flex flex-col gap-4 sm:mb-6 lg:flex-row lg:items-center lg:justify-between">
-            <h2 className="text-lg font-bold text-[#111d49] sm:text-xl dark:text-white">
-              All Assessments
-            </h2>
-
-            <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center lg:w-auto">
-              <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-[#e1e8f8] bg-white px-3 py-3 sm:w-72 sm:flex-none sm:rounded-full sm:px-4 dark:border-slate-700 dark:bg-slate-900">
+            {/* Search and Categories */}
+            <div className="mb-8 rounded-2xl border border-[#e8ebf0] bg-white p-4 shadow-sm sm:p-5 dark:border-[#293b86] dark:bg-[#1b2a61]">
+              <div className="relative">
                 <Search
-                  size={18}
-                  className="shrink-0 text-[#7085ac] dark:text-slate-400"
+                  size={19}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
                 />
 
                 <input
                   type="text"
-                  placeholder="Search topics..."
-                  value={detailSearch}
-                  onChange={(e) => setDetailSearch(e.target.value)}
-                  className="w-full min-w-0 bg-transparent text-sm text-[#111d49] outline-none dark:text-white dark:placeholder:text-slate-500"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search assessments by name..."
+                  className="h-12 w-full rounded-xl border border-[#e6e9ef] bg-[#fafbfc] pl-12 pr-4 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-[#6257F5] focus:ring-2 focus:ring-indigo-100 dark:border-[#354b9b] dark:bg-[#111d49] dark:text-white dark:focus:ring-indigo-900"
                 />
               </div>
 
-              <div className="flex justify-end">
-                <ViewToggle />
-              </div>
-            </div>
-          </div>
-
-          {/* Individual Topic Cards */}
-          <div
-            className={
-              view === "grid"
-                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
-                : "flex flex-col gap-3 sm:gap-4"
-            }
-          >
-            {individualAssessments.map((item) => (
-              <div
-                key={item.title}
-                className={`min-w-0 rounded-xl border border-[#e1e8f8] bg-white p-4 shadow-sm transition hover:shadow-lg sm:rounded-2xl sm:p-5 lg:p-6 dark:border-slate-700 dark:bg-slate-900 ${
-                  view === "list"
-                    ? "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-                    : ""
-                }`}
-              >
-                <div className="min-w-0">
-                  {/* Status */}
-                  <div className="flex items-center gap-2 text-xs font-medium text-green-600 sm:text-sm dark:text-green-400">
-                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-green-500"></span>
-                    Active
-                  </div>
-
-                  {/* Topic Name */}
-                  <h3 className="mt-3 break-words text-base font-bold text-[#111d49] sm:mt-5 sm:min-h-12 sm:text-lg dark:text-white">
-                    {item.title}
-                  </h3>
-                </div>
-
-                {/* Marks and Duration */}
-                <div
-                  className={`mt-4 border-t border-[#edf0f8] pt-4 dark:border-slate-700 ${
-                    view === "list"
-                      ? "flex flex-wrap items-center justify-between gap-4 sm:mt-0 sm:min-w-[300px]"
-                      : ""
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center gap-8">
-                    <div>
-                      <p className="text-base font-bold text-[#111d49] sm:text-lg dark:text-white">
-                        {item.marks}.00
-                      </p>
-
-                      <p className="text-[10px] font-medium text-[#7085ac] sm:text-xs dark:text-slate-400">
-                        MARKS
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="text-base font-bold text-[#111d49] sm:text-lg dark:text-white">
-                        {item.duration}
-                      </p>
-
-                      <p className="text-[10px] font-medium text-[#7085ac] sm:text-xs dark:text-slate-400">
-                        DURATION
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Open button - does not start a test */}
+              {/* Category Buttons */}
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {counts.map((category) => (
                   <button
                     type="button"
-                    className={`mt-4 w-full rounded-xl bg-indigo-50 px-5 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 sm:w-auto sm:px-6 sm:py-3 dark:bg-indigo-950 dark:text-indigo-300 dark:hover:bg-indigo-900 ${
-                      view === "list" ? "sm:mt-0" : ""
+                    key={category.name}
+                    onClick={() => setActive(category.name)}
+                    className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 active:scale-95 ${
+                      active === category.name
+                        ? "bg-[#5140F5] text-white shadow-sm"
+                        : "bg-[#F8F9FC] text-[#475569] hover:bg-[#EEF0FF] hover:text-[#5140F5] dark:bg-[#293b86] dark:text-gray-200 dark:hover:bg-[#354b9b]"
                     }`}
                   >
-                    Open
+                    {category.name}
+                    <span className="ml-1.5 text-xs opacity-70">
+                      {category.count}
+                    </span>
                   </button>
-                </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
 
-          {/* No Topics Found */}
-          {individualAssessments.length === 0 && (
-            <div className="py-12 text-center sm:py-16">
-              <ClipboardCheck
-                size={42}
-                className="mx-auto mb-3 text-indigo-300"
-              />
+            {/* Available Assessments */}
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-semibold text-[#253047] sm:text-xl dark:text-white">
+                  Available Assessments
+                </h2>
+                <p className="mt-1 text-sm text-gray-500 dark:text-indigo-200">
+                  {filtered.length} assessments available
+                </p>
+              </div>
 
-              <h2 className="text-base font-semibold text-[#111d49] sm:text-lg dark:text-white">
-                No assessments found
-              </h2>
+              <ViewToggle />
+            </div>
 
-              <p className="mt-2 text-xs text-[#7085ac] sm:text-sm dark:text-slate-400">
-                Try searching with another topic name.
+            {/* Assessment Cards */}
+            {filtered.length > 0 ? (
+              <div
+                className={
+                  view === "grid"
+                    ? "grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
+                    : "flex flex-col gap-4"
+                }
+              >
+                {filtered.map((item, index) => (
+                  <div
+                    key={item.title}
+                    className={`${cardStyle} card-animation ${
+                      view === "list" ? "min-h-[150px]" : "min-h-[210px]"
+                    }`}
+                    style={{ animationDelay: `${index * 70}ms` }}
+                  >
+                    <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-full bg-indigo-50/70 transition-all duration-300 group-hover:scale-125 dark:bg-indigo-900/20" />
+
+                    <div className="relative flex h-full flex-col p-5 sm:p-6">
+                      <div className="mb-5 flex items-start justify-between gap-3">
+                        <span className="rounded-md bg-[#F1F3F7] px-3 py-1.5 text-xs font-medium text-[#526078] dark:bg-[#293b86] dark:text-indigo-100">
+                          {item.category}
+                        </span>
+
+                        <div className="rounded-lg bg-indigo-50 p-2 text-[#6257F5] transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110 dark:bg-[#293b86] dark:text-indigo-200">
+                          <BookOpen size={20} />
+                        </div>
+                      </div>
+
+                      <h3 className="mb-2 text-lg font-semibold tracking-tight text-[#253047] transition-colors group-hover:text-[#6257F5] dark:text-white dark:group-hover:text-indigo-300">
+                        {item.title}
+                      </h3>
+
+                      <p className="mb-5 text-sm leading-relaxed text-[#8290a5] dark:text-indigo-200">
+                        Improve your skills with topic-wise practice assessments.
+                      </p>
+
+                      <div className="mt-auto flex items-center justify-between border-t border-[#edf0f4] pt-4 dark:border-[#354b9b]">
+                        <div className="flex items-center gap-2 text-sm text-[#718096] dark:text-indigo-200">
+                          <ClipboardCheck size={16} />
+                          <span>{item.count} Assessments</span>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedAssessment(item);
+                            setDetailSearch("");
+                            setView("grid");
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#6257F5] px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#5145e8] hover:shadow-md active:scale-95"
+                        >
+                          View
+                          <ChevronRight size={16} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-dashed border-gray-300 bg-white py-16 text-center dark:border-[#354b9b] dark:bg-[#1b2a61]">
+                <Search className="mx-auto mb-3 text-gray-400" size={30} />
+                <h3 className="text-base font-semibold text-gray-700 dark:text-white">
+                  No assessments found
+                </h3>
+                <p className="mt-1 text-sm text-gray-500 dark:text-indigo-200">
+                  Try another search or category.
+                </p>
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            {/* Topic Detail Page */}
+            <div className="mb-6">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedAssessment(null);
+                  setDetailSearch("");
+                  setView("grid");
+                }}
+                className="mb-5 inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#6257F5] transition hover:bg-indigo-50 dark:text-indigo-200 dark:hover:bg-[#293b86]"
+              >
+                <ArrowLeft size={17} />
+                Back to Assessments
+              </button>
+
+              <p className="mb-1 text-sm font-medium text-[#718096] dark:text-indigo-200">
+                Assessment Topics
+              </p>
+
+              <h1 className="text-2xl font-semibold tracking-tight text-[#202b3d] sm:text-3xl dark:text-white">
+                {selectedAssessment.title}
+              </h1>
+
+              <p className="mt-2 text-sm text-[#718096] dark:text-indigo-200">
+                Select a topic to view its assessment details.
               </p>
             </div>
-          )}
-        </>
-      )}
+
+            {/* Topic Search */}
+            <div className="mb-7 rounded-2xl border border-[#e8ebf0] bg-white p-4 shadow-sm dark:border-[#293b86] dark:bg-[#1b2a61]">
+              <div className="relative">
+                <Search
+                  size={19}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                />
+
+                <input
+                  type="text"
+                  value={detailSearch}
+                  onChange={(e) => setDetailSearch(e.target.value)}
+                  placeholder="Search topics..."
+                  className="h-12 w-full rounded-xl border border-[#e6e9ef] bg-[#fafbfc] pl-12 pr-4 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-[#6257F5] focus:ring-2 focus:ring-indigo-100 dark:border-[#354b9b] dark:bg-[#111d49] dark:text-white"
+                />
+              </div>
+            </div>
+
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-semibold text-[#253047] sm:text-xl dark:text-white">
+                  Available Topics
+                </h2>
+                <p className="mt-1 text-sm text-gray-500 dark:text-indigo-200">
+                  {filteredTopics.length} topics available
+                </p>
+              </div>
+
+              <ViewToggle />
+            </div>
+
+            {filteredTopics.length > 0 ? (
+              <div
+                className={
+                  view === "grid"
+                    ? "grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
+                    : "flex flex-col gap-3"
+                }
+              >
+                {filteredTopics.map((item, index) => (
+                  <div
+                    key={item.title}
+                    className={`${cardStyle} card-animation ${
+                      view === "list" ? "min-h-[110px]" : "min-h-[170px]"
+                    }`}
+                    style={{ animationDelay: `${index * 60}ms` }}
+                  >
+                    <div className="flex h-full flex-col p-5">
+                      <div className="mb-4 flex items-start justify-between gap-3">
+                        <div className="rounded-lg bg-indigo-50 p-2.5 text-[#6257F5] dark:bg-[#293b86] dark:text-indigo-200">
+                          <BookOpen size={19} />
+                        </div>
+
+                        <span className="rounded-md bg-[#F1F3F7] px-2.5 py-1 text-xs font-medium text-[#526078] dark:bg-[#293b86] dark:text-indigo-100">
+                          Topic {index + 1}
+                        </span>
+                      </div>
+
+                      <h3 className="mb-4 text-base font-semibold text-[#253047] dark:text-white">
+                        {item.title}
+                      </h3>
+
+                      <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#edf0f4] pt-4 dark:border-[#354b9b]">
+                        <span className="text-xs text-gray-500 dark:text-indigo-200">
+                          {item.marks} Marks · {item.duration} Mins
+                        </span>
+
+                        <button
+                          type="button"
+                          className="rounded-lg bg-[#6257F5] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#5145e8] active:scale-95"
+                        >
+                          Open
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-dashed border-gray-300 bg-white py-16 text-center dark:border-[#354b9b] dark:bg-[#1b2a61]">
+                <Search className="mx-auto mb-3 text-gray-400" size={30} />
+                <h3 className="text-base font-semibold text-gray-700 dark:text-white">
+                  No topics found
+                </h3>
+                <p className="mt-1 text-sm text-gray-500 dark:text-indigo-200">
+                  Try another topic name.
+                </p>
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }
