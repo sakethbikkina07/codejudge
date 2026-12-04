@@ -2,9 +2,14 @@
 import React, { useState } from 'react';
 import {
   Search,
-  LaptopMinimalCheck
+  LaptopMinimalCheck,
+  TvMinimalPlay,
+  Opacity,
+  X
 } from 'lucide-react';
-
+import { coursesData } from './CourseData';
+import { useNavigate } from 'react-router-dom';
+import {motion} from 'framer-motion';
 export const Courses = () => {
 
   const [search, setSearch] = useState("");
@@ -12,45 +17,11 @@ export const Courses = () => {
   // Selected category ni store cheyyadaniki
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const courses = [
-    {
-      id: 1,
-      name: "React JS",
-      description: "Learn React from basics to advanced.",
-      category: "Frontend"
-    },
-    {
-      id: 2,
-      name: "Java Programming",
-      description: "Learn Java programming.",
-      category: "Programming"
-    },
-    {
-      id: 3,
-      name: "Python",
-      description: "Learn Python programming.",
-      category: "Programming"
-    },
-    {
-      id: 4,
-      name: "HTML and CSS",
-      description: "Learn frontend development.",
-      category: "Frontend"
-    },
-    {
-      id: 5,
-      name: "Number System",
-      description: "Learn basic aptitude concepts.",
-      category: "Aptitude"
-    },
-    {
-      id: 6,
-      name: "Time and Work",
-      description: "Practice aptitude problems.",
-      category: "Aptitude"
-    }
-  ];
+  const [selectedCourse, setSelectedCourse] = useState(null);
 
+  const navigate = useNavigate();
+//data ni CouseData.js 
+ const courses = coursesData;
   // Search + Category filter
   const filteredCourses = courses.filter((course) => {
 
@@ -137,35 +108,45 @@ export const Courses = () => {
 
         {filteredCourses.map((course) => (
 
-          <div
+          <motion.div
+          initial={{y:100, scale:0.5, opacity:0}}
+          animate={{y:0, scale:1, opacity:1}}
+          exit={{y:100, opacity:0}}
+          whileHover={{scale:1.05}}
+          transition={{duration:0.5, delay:0.5}}
             key={course.id}
-            className="border-l-3 border-indigo-600  drop-shadow-sm rounded-xl  bg-white p-5 shadow-sm dark:bg-slate-800 dark:border-slate-700 "
+            className="group  hover:bg-indigo-600 transition-all duration-500  border-indigo-600  drop-shadow-sm rounded-xl overflow-hidden  bg-white p-5 shadow-sm dark:bg-slate-800 dark:border-slate-700 "
           >
-            <div className='flex justify-between'>
+            <div className='flex gap-2 items-center justify-between'>
 
-          
-            <h3 className="text-lg font-bold text-slate-800 dark:text-white">
-              {course.name}
-            </h3>
-               <LaptopMinimalCheck className='text-indigo-600' />
+              <div className='flex gap-2 items-center'>
+                  <TvMinimalPlay className="group-hover:text-gray-50 transition-all duration-500 text-indigo-600"/>
+                  <h3 className="text-lg font-bold text-slate-800 group-hover:text-gray-50 transition-all duration-500 dark:text-white">
+                    {course.name}
+                  </h3>
+              </div>
+              
+           
             </div>
 
-            <p className="text-sm text-slate-500 mt-2 dark:text-slate-400">
+            <p className="text-sm text-slate-500 mt-2 group-hover:text-gray-50 transition-all duration-500 dark:text-slate-400">
               {course.description}
             </p>
+          <p className="absolute top-0 right-0 bg-indigo-600/80 group-hover:text-indigo-600 transition-all duration-500 group-hover:bg-white p-2 -ml-1 rounded-bl-xl -mt-1 text-xs text-gray-100 dark:text-gray-100">
+                  {course.category}
+                </p>
+            
 
-            <p className="text-xs text-indigo-600 mt-3 dark:text-indigo-400">
-              {course.category}
-            </p>
-
-            <button className="mt-4 text-xs rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
-              View Course
+            <button
+                 onClick={() => navigate(`/student/courses/${course.id}`)}
+                 className="group-hover:bg-white group-hover:text-indigo-600 border border-indigo-600 transition-all duration-500 mt-4 text-xs rounded-lg bg-indigo-600 px-4 py-2 text-white "
+            >
+                 View Course
             </button>
 
-          </div>
+          </motion.div>
 
         ))}
-
       </div>
 
       {/* No course found */}
