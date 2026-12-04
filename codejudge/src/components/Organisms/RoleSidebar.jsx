@@ -15,6 +15,7 @@ import {
   Menu,
   LaptopMinimalCheck,
   X,
+  Podium,
   LogOut,
   Moon,
   Sun,
@@ -63,6 +64,7 @@ export const RoleSidebar = () => {
         { label: 'Assessment', href: '/student/Assessment', icon: ClipboardCheck  },
         { label: 'Contests', href: '/student/contests', icon: Users },
         { label: 'Submissions', href: '/student/submissions', icon: BookOpen },
+        {label: 'Leader Board', href:'/student/leaderboard', icon: Podium },
         { label: 'Profile', href: '/student/profile', icon: GraduationCap },
         
       ],
